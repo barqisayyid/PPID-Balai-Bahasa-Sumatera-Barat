@@ -19,6 +19,13 @@ $menus = [
         ]
     ],
     [
+        'label' => 'Produk',
+        'url' => route('produk.buku.index'),
+        'children' => [
+            ['label' => 'Buku', 'url' => route('produk.buku.index')],
+        ]
+    ],
+    [
         'label' => 'Informasi Publik',
         'url' => '/informasi-publik',
         'children' => [
@@ -71,31 +78,31 @@ $menus = [
 ];
 ?>
 <header x-data="{ mobileMenuOpen: false }" class="shadow-sm bg-white sticky top-0 z-50">
-    <div class="container mx-auto px-4 xl:px-8">
-        <div class="flex justify-between items-center h-20 md:h-24">
+    <div class="w-full max-w-[1440px] mx-auto px-3 sm:px-4 xl:px-6">
+        <div class="flex justify-between items-center h-20 md:h-24 gap-2">
             
             <!-- Left: Logo & PPID Identity -->
-            <div class="flex-shrink-0 flex items-center gap-3 md:gap-4">
+            <div class="flex-shrink-0 flex items-center gap-2.5 xl:gap-3">
                 <a href="/" class="flex items-center group">
                     <img src="{{ asset('images/bbpsumbar.png') }}" alt="Logo Balai Bahasa Provinsi Sumatera Barat" 
-                         class="w-auto object-contain drop-shadow-sm group-hover:opacity-90 transition-all duration-300 h-9 md:h-11 lg:h-12">
+                         class="w-auto object-contain drop-shadow-sm group-hover:opacity-90 transition-all duration-300 h-8 md:h-9 xl:h-11">
                 </a>
                 
                 <!-- Typographic PPID Branding -->
-                <div class="hidden sm:flex flex-col border-l-2 border-gray-200 pl-3 md:pl-4 justify-center py-1">
-                    <span class="text-[#0F2A4A] font-black tracking-tight leading-none text-xl md:text-2xl">PPID</span>
-                    <span class="text-amber-500 font-bold uppercase tracking-widest leading-none mt-1 text-[10px] md:text-xs">Layanan Publik</span>
+                <div class="hidden sm:flex flex-col border-l-2 border-gray-200 pl-2.5 xl:pl-3 justify-center py-0.5">
+                    <span class="text-[#0F2A4A] font-black tracking-tight leading-none text-lg xl:text-xl">PPID</span>
+                    <span class="text-amber-500 font-bold uppercase tracking-wider leading-none mt-1 text-[9px] xl:text-[10px] whitespace-nowrap">Layanan Publik</span>
                 </div>
             </div>
 
             <!-- Center: Navigation (Desktop) -->
-            <nav class="hidden lg:flex flex-1 justify-center px-4">
-                <ul class="flex items-center gap-x-1 xl:gap-x-3 text-[12px] xl:text-[13px] font-bold uppercase tracking-wider text-[#0F2A4A]">
+            <nav class="hidden lg:flex flex-1 justify-end xl:justify-center min-w-0">
+                <ul class="flex items-center gap-x-0.5 xl:gap-x-1 2xl:gap-x-2 text-[11px] xl:text-[12px] 2xl:text-[13px] font-bold uppercase tracking-normal xl:tracking-wide text-[#0F2A4A]">
                     @foreach($menus as $menu)
                         @if(empty($menu['children']))
                             <li>
                                 <a href="{{ $menu['url'] }}" 
-                                   class="nav-link px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                                   class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors">
                                     {{ $menu['label'] }}
                                 </a>
                             </li>
@@ -106,9 +113,9 @@ $menus = [
                                 class="relative group">
                                 
                                 <a href="{{ $menu['url'] }}" 
-                                   class="nav-link flex items-center text-center px-3 py-2 rounded-lg group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
+                                   class="nav-link whitespace-nowrap flex items-center text-center px-2 xl:px-2.5 py-2 rounded-lg group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
                                     {{ $menu['label'] }}
-                                    <svg class="w-4 h-4 flex-shrink-0 ml-1 opacity-60 group-hover:opacity-100 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0 ml-0.5 opacity-60 group-hover:opacity-100 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                                     </svg>
                                 </a>
@@ -122,7 +129,7 @@ $menus = [
                                      x-transition:leave-start="opacity-100 translate-y-0"
                                      x-transition:leave-end="opacity-0 translate-y-2"
                                      x-cloak
-                                     class="absolute left-0 top-full w-60 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 mt-1">
+                                     class="absolute {{ $loop->remaining <= 1 ? 'right-0' : 'left-0' }} top-full w-60 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 mt-1">
                                     
                                     @foreach($menu['children'] as $child)
                                         <a href="{{ $child['url'] }}" 

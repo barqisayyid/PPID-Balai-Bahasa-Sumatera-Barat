@@ -12,6 +12,9 @@
             ['title' => 'Agenda Kegiatan',      'icon' => 'solar:calendar-date-bold-duotone',  'route' => 'admin.agenda.index', 'params' => []],
             ['title' => 'Statistik & Capaian',  'icon' => 'solar:chart-2-bold-duotone',        'route' => 'informasi.index', 'params' => ['kategori' => 'statistik']],
         ]],
+        ['label' => 'Produk & Penerbitan', 'items' => [
+            ['title' => 'Katalog Buku',         'icon' => 'solar:book-bookmark-bold-duotone',  'route' => 'admin.buku.index', 'params' => []],
+        ]],
         ['label' => 'Layanan Masuk', 'items' => [
             ['title' => 'Permohonan Informasi', 'icon' => 'solar:inbox-bold-duotone',           'route' => 'permohonan.index', 'params' => []],
             ['title' => 'Pengaduan',            'icon' => 'solar:chat-round-line-bold-duotone', 'route' => 'pengaduan.index',  'params' => []],

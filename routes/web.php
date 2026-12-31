@@ -7,6 +7,7 @@ use App\Models\Informasi;
 // Public Controllers
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\FormulirController;
+use App\Http\Controllers\ProdukBukuController;
 
 // Auth / Admin Controllers
 use App\Http\Controllers\Auth\LoginController;
@@ -75,6 +76,13 @@ Route::get('/laporan-layanan', function () { return view('pages.laporan-layanan'
 Route::get('/pengaduan', function () { return view('pages.pengaduan'); });
 Route::get('/satu-data', function () { return view('pages.satu-data'); });
 Route::get('/cek-status', [\App\Http\Controllers\MainController::class, 'cekStatus'])->name('cek-status');
+
+// Produk Routes (Katalog Buku)
+Route::prefix('produk')->name('produk.')->group(function () {
+    Route::get('/buku', [ProdukBukuController::class, 'index'])->name('buku.index');
+    Route::get('/buku/{buku:slug}', [ProdukBukuController::class, 'show'])->name('buku.show');
+    Route::get('/buku/{buku:slug}/baca', [ProdukBukuController::class, 'bacaPdf'])->name('buku.baca');
+});
 
 // Form submission routes
 Route::post('/formulir/permohonan', [FormulirController::class, 'permohonan'])->name('main.storepermohonan');
@@ -160,6 +168,10 @@ Route::middleware('auth')->group(function () {
         Route::get('agenda/export', [\App\Http\Controllers\Admin\AgendaController::class, 'export'])->name('admin.agenda.export');
         Route::post('agenda/import', [\App\Http\Controllers\Admin\AgendaController::class, 'import'])->name('admin.agenda.import');
         Route::resource('agenda', \App\Http\Controllers\Admin\AgendaController::class)->names('admin.agenda');
+
+        // Produk Buku Routes
+        Route::patch('buku/{buku}/toggle', [\App\Http\Controllers\Admin\BukuController::class, 'toggle'])->name('admin.buku.toggle');
+        Route::resource('buku', \App\Http\Controllers\Admin\BukuController::class)->except(['show'])->names('admin.buku');
 
         // User Routes
         Route::resource('pengguna', UserController::class);
